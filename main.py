@@ -7,6 +7,8 @@ from typing import Annotated, Any, Literal
 
 from fastmcp import FastMCP
 from pydantic import Field
+from starlette.requests import Request
+from starlette.responses import JSONResponse
 
 from helpdesk_logic import (
     classify_category,
@@ -120,5 +122,17 @@ def triage_ticket_tool(
     )
 
 
+@mcp.custom_route("/health", methods=["GET"])
+async def health_check(request: Request) -> JSONResponse:
+    """Simple health check endpoint for Railway and browser verification."""
+    return JSONResponse({"status": "ok", "mcp_endpoint": "/mcp"})
+
+
 if __name__ == "__main__":
-    mcp.run(transport="http",host="0.0.0.0",port=8080)
+    port = int(os.getenv("PORT", "8080"))
+    mcp.run(
+        transport="http",
+        host="0.0.0.0",
+        port=port,
+        stateless_http=True,
+    )
