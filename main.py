@@ -1,4 +1,4 @@
-"""IT Help Desk MCP Server powered by FastMCP."""
+"""IT Help Desk MCP Server powered by FastMCP. Testing"""
 
 from __future__ import annotations
 
