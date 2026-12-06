@@ -124,5 +124,9 @@ def triage_ticket_tool(
 app = mcp.http_app()
 
 
+# ASGI app for `uvicorn main:app`; MCP endpoint is served at /mcp.
+app = mcp.http_app()
+
+
 if __name__ == "__main__":
     mcp.run(transport="http",host="0.0.0.0",port=8080)
